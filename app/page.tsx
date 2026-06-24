@@ -21,6 +21,15 @@ const GREETING: Message = {
     "Hey there, I'm Sage 🌿 — your mindful coach. Rough day, big goal, tangled thoughts, or just need a pep talk? Pull up a chair. What's on your mind?",
 };
 
+// Starter "intents" — clickable suggestions shown before the first message,
+// so anyone can jump in with a single tap.
+const SUGGESTIONS = [
+  { emoji: "😮‍💨", label: "Stressed about work", text: "I'm feeling really stressed about work lately." },
+  { emoji: "🎯", label: "Build a better habit", text: "Help me build a habit that actually sticks." },
+  { emoji: "🚀", label: "I need motivation", text: "I'm low on motivation today — can you help?" },
+  { emoji: "🧘", label: "Help me calm down", text: "I feel anxious right now. Can you help me calm down?" },
+];
+
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [input, setInput] = useState("");
@@ -43,8 +52,8 @@ export default function Home() {
     ta.style.height = `${Math.min(ta.scrollHeight, 160)}px`;
   }
 
-  async function sendMessage() {
-    const text = input.trim();
+  async function sendMessage(textArg?: string) {
+    const text = (textArg ?? input).trim();
     if (!text || loading) return;
 
     setError(null);
@@ -125,6 +134,20 @@ export default function Home() {
             </div>
           ))}
 
+          {messages.length === 1 && !loading && (
+            <div className="suggestions">
+              {SUGGESTIONS.map((s) => (
+                <button
+                  key={s.text}
+                  className="chip"
+                  onClick={() => sendMessage(s.text)}
+                >
+                  <span aria-hidden="true">{s.emoji}</span> {s.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {loading && (
             <div className="bubble-row assistant">
               <div className="msg-avatar">
@@ -157,7 +180,7 @@ export default function Home() {
           />
           <button
             className="send-btn"
-            onClick={sendMessage}
+            onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
             aria-label="Send message"
           >
