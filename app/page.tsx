@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BotAvatar, UserAvatar, SendIcon, HowItWorks } from "./components";
+import ReactMarkdown from "react-markdown";
+import {
+  BotAvatar,
+  UserAvatar,
+  SendIcon,
+  HowItWorks,
+  GithubIcon,
+} from "./components";
 
 type Role = "user" | "assistant";
 
@@ -35,6 +42,7 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showEmail, setShowEmail] = useState(false);
 
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -69,16 +77,41 @@ export default function Home() {
         body: JSON.stringify({ message: text }),
       });
 
-      if (!res.ok) {
+      if (!res.ok || !res.body) {
         const detail = await res.json().catch(() => null);
         throw new Error(detail?.detail || `Request failed (${res.status})`);
       }
 
-      const data = await res.json();
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.reply ?? "(no reply received)" },
-      ]);
+      // Stream the reply token-by-token and grow the assistant bubble live.
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = "";
+      let started = false;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+
+        if (!started) {
+          started = true;
+          setLoading(false); // hide the "thinking" indicator on first token
+          setMessages((prev) => [...prev, { role: "assistant", content: acc }]);
+        } else {
+          setMessages((prev) => {
+            const copy = [...prev];
+            copy[copy.length - 1] = { role: "assistant", content: acc };
+            return copy;
+          });
+        }
+      }
+
+      if (!started) {
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", content: "(no reply received)" },
+        ]);
+      }
     } catch (err) {
       const msg =
         err instanceof Error
@@ -130,7 +163,15 @@ export default function Home() {
                   <UserAvatar size={34} />
                 )}
               </div>
-              <div className={`bubble ${m.role}`}>{m.content}</div>
+              <div className={`bubble ${m.role}`}>
+                {m.role === "assistant" ? (
+                  <div className="markdown">
+                    <ReactMarkdown>{m.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  m.content
+                )}
+              </div>
             </div>
           ))}
 
@@ -150,13 +191,19 @@ export default function Home() {
 
           {loading && (
             <div className="bubble-row assistant">
-              <div className="msg-avatar">
+              <div className="msg-avatar thinking-avatar">
                 <BotAvatar size={34} />
               </div>
-              <div className="bubble assistant typing" aria-label="Sage is typing">
-                <span />
-                <span />
-                <span />
+              <div
+                className="bubble assistant thinking-bubble"
+                aria-label="Sage is thinking"
+              >
+                <span className="thinking-text">Sage is thinking</span>
+                <span className="typing">
+                  <span />
+                  <span />
+                  <span />
+                </span>
               </div>
             </div>
           )}
@@ -191,9 +238,26 @@ export default function Home() {
 
       <div className="footer-bar">
         <HowItWorks />
-        <span className="footnote">
-          Built for the AI Engineer Challenge · FastAPI + Next.js + OpenAI
-        </span>
+        <a
+          className="footer-link"
+          href="https://github.com/faris-alanazi-work/The-AI-Engineer-Challenge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <GithubIcon size={16} /> GitHub
+        </a>
+        <button
+          className="footer-link"
+          onClick={() => setShowEmail((v) => !v)}
+          title="Click to show contact email"
+        >
+          Built by&nbsp;<strong>Faris Alanazi</strong>
+        </button>
+        {showEmail && (
+          <a className="built-email" href="mailto:f.alanazi@accenture.com">
+            ✉️ f.alanazi@accenture.com
+          </a>
+        )}
       </div>
     </main>
   );

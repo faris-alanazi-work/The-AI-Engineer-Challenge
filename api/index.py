@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from openai import OpenAI
 import os
@@ -55,16 +56,29 @@ def root():
 def chat(request: ChatRequest):
     if not os.getenv("OPENAI_API_KEY"):
         raise HTTPException(status_code=500, detail="OPENAI_API_KEY not configured")
-    
+
+    # Open a streaming completion so the frontend can render the reply
+    # token-by-token as it is generated.
     try:
-        user_message = request.message
-        response = client.chat.completions.create(
+        stream = client.chat.completions.create(
             model="gpt-5",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_message}
-            ]
+                {"role": "user", "content": request.message},
+            ],
+            stream=True,
         )
-        return {"reply": response.choices[0].message.content}
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error calling OpenAI API: {str(e)}")
+
+    def generate():
+        try:
+            for chunk in stream:
+                if chunk.choices and chunk.choices[0].delta:
+                    delta = chunk.choices[0].delta.content
+                    if delta:
+                        yield delta
+        except Exception as e:
+            yield f"\n\n⚠️ Error while streaming the response: {str(e)}"
+
+    return StreamingResponse(generate(), media_type="text/plain; charset=utf-8")
