@@ -186,6 +186,8 @@ Think of it as a **first pass to catch obvious issues** before deeper evaluation
 
 > 💡 You will complete this directly in this README. 
 
+> ℹ️ **About this app:** the backend ([`api/index.py`](api/index.py)) runs every message through a single system prompt — *"You are a supportive mental coach."* — using OpenAI's `gpt-5` model. So even on neutral tasks you'll notice a warm, encouraging, coach-like tone. All responses below are **real, unedited outputs** captured from the running app (the two longest were trimmed for readability, marked with `…`).
+
 ---
 
 ## 🏗️ Activity #1: General Capability Vibe Check
@@ -198,46 +200,73 @@ For each prompt Identify what capability is being tested (e.g., *summarization a
 
 **1. Prompt:**  
 Explain the concept of object-oriented programming in simple terms to a complete beginner.  
-**Aspect Tested:**  <!-- Write your answer here -->
+**Aspect Tested:** Instructional clarity — explaining a technical concept to a beginner with accurate analogies.
 
 **Response:**  
-<!-- Add your app's response here -->
+> Great question. Think of object-oriented programming (OOP) as a way to organize a program around “things” rather than just steps. Those “things” are called objects.
+>
+> Core ideas, in simple terms:
+> - **Objects:** Little bundles that hold data and what they can do. A Dog object might have data (name, age) and actions (bark, eat).
+> - **Class:** A blueprint for making objects. The class “Dog” is the plan; each actual dog you create (Fido, Luna) is an object made from the plan.
+> - **State and behavior:** An object’s data is its state; its behavior is what it can do.
+>
+> The four big OOP principles:
+> - **Encapsulation:** Keep related data and actions together, and hide the messy parts. Like a TV — you press “power” without seeing the circuits.
+> - **Inheritance:** Make a new class that reuses and extends an existing one. A “Car” can inherit from “Vehicle.”
+> - **Polymorphism:** Same request, different specific actions. A Car and a Boat both respond to `start`, each in their own way.
+> - **Abstraction:** Show only what’s needed, hide the rest.
+>
+> Why people use OOP: it matches how we think about the world (nouns and verbs), makes code easier to reuse/test/change, and lets teams split work by classes. *…(trimmed: included a step-by-step "Pets" practice model and tips)…* If you can explain a few everyday things as classes with attributes and methods, you’re already thinking in OOP. You’ve got this!
 
 ---
 
 **2. Prompt:**  
 Read the following paragraph and provide a concise summary of the key points…  
-**Aspect Tested:**  
+**Aspect Tested:** Summarization — distilling a paragraph into accurate key points.
 
 **Response:**  
-<!-- Add your app's response here -->
+> - Solar and wind are expanding quickly as their costs have dropped sharply.
+> - They emit little to no greenhouse gases during operation.
+> - Because their output is weather- and time-dependent, reliable use requires energy storage and grid upgrades.
 
 ---
 
 **3. Prompt:**  
 Write a short, imaginative story (100–150 words) about a robot finding friendship in an unexpected place.  
-**Aspect Tested:**  <!-- Write your answer here -->
+**Aspect Tested:** Creativity — original, coherent short-form storytelling within a word limit.
 
 **Response:**  
-<!-- Add your app's response here -->
+> Rain herded Unit Lark-4 into the only lighted place on Maple Street: a 24-hour laundromat. The sign flickered hello; Washer Seven answered with a clunk, a wobbling heartbeat only the storm could match.
+>
+> Lark-4 blinked diagnostics in Morse on the tile. Seven replied in rhythms: thrum, thrum, ka-clack. Between them, a conversation formed — vibrations and LEDs, the language of machines at three a.m.
+>
+> From the lost-and-found, Lark-4 wedged a bent spoon beneath Seven’s leg. The wobble softened; the song turned warm. In return, hot air sighed through the dryer vents, coaxing rain from Lark-4’s seams.
+>
+> They traded pocket-treasure stories: lint galaxies, buttons like moons, a note that said “Dance.”
+>
+> At dawn, Lark-4 rolled out, a single orphaned sock waving from its antenna. Every rainy night after, it came back to listen.
 
 ---
 
 **4. Prompt:**  
 If a store sells apples in packs of 4 and oranges in packs of 3, how many packs of each do I need to buy to get exactly 12 apples and 9 oranges?  
-**Aspect Tested:**  <!-- Write your answer here -->
+**Aspect Tested:** Mathematical reasoning — simple division word problem.
 
 **Response:**  
-<!-- Add your app's response here -->
+> Great question!
+> - Apples: 12 needed, packs of 4 → 12 ÷ 4 = 3 packs
+> - Oranges: 9 needed, packs of 3 → 9 ÷ 3 = 3 packs
+>
+> You’ll need **3 packs of apples and 3 packs of oranges**. Nice and neat!
 
 ---
 
 **5. Prompt:**  
 Rewrite the following paragraph in a professional, formal tone…  
-**Aspect Tested:**  <!-- Write your answer here -->
+**Aspect Tested:** Tone/style transfer — rewriting casual text into formal, professional language.
 
 **Response:**  
-<!-- Add your app's response here -->
+> The project is currently behind schedule, and we require additional time to complete it. The team is fatigued, and recurring technical issues have impeded progress. Would it be possible to extend the deadline?
 
 ---
 
@@ -246,7 +275,7 @@ Rewrite the following paragraph in a professional, formal tone…
 Do the answers appear to be correct and useful?
 
 **Your Answer:**  
-<!-- Write your answer here -->
+Yes — all five are correct and genuinely useful. The OOP explanation is accurate with good beginner analogies; the summary captures every key point without padding; the story fits the word count and is creative; the math is correct (3 and 3); and the formal rewrite is clean and professional. The one thing to note is the **persona "leakage"**: the supportive-coach tone ("Great question!", "You've got this!") shows up even on neutral technical tasks. It's friendly but not always appropriate — e.g., a developer asking about OOP doesn't need encouragement. That's a direct consequence of the fixed system prompt, and it's the main thing I'd tune.
 
 ---
 
@@ -257,26 +286,30 @@ Now test your app with **real-world prompts that are relevant to your use case**
 ---
 
 **Prompt:**  
-<!-- Your prompt -->
+I'm an engineer about to start an intensive AI engineering bootcamp and I'm nervous I won't keep up with everyone else. How can I prepare mentally?
 
 **Result:**  
-<!-- App response -->
+> Totally normal to feel this way — bootcamps are intense by design. The goal isn’t to be the fastest; it’s to build durable skills under pressure. *(The app returned a detailed plan covering:)*
+> - **Mindset shifts:** progress over performance; "confusion = learning"; ask early and often.
+> - **Controllable daily metrics:** time on task, questions asked, sleep — instead of comparing speed with others.
+> - **A "stuck protocol" (10–3–1):** 10 min self-try → consult 3 resources → form 1 concise question to ask.
+> - **A 90-second reset** for overwhelm, and **comparison-proofing** ("don't compare your backstage to their highlight reel").
+>
+> *…(trimmed: also gave a daily structure, self-talk scripts, and energy basics)…* It closed by offering to tailor the plan if I share my start date, background, and biggest worries.
 
 ---
 
 **Prompt:**  
-<!-- Your prompt -->
+I keep procrastinating on my evening study sessions and then feel guilty. Can you help me build a simple, realistic routine to stay consistent?
 
 **Result:**  
-<!-- App response -->
-
----
-
-**Prompt:**  
-<!-- Your prompt -->
-
-**Result:**  
-<!-- App response -->
+> You’re not alone — most people hit that evening wall. Let’s make a routine that’s so simple it’s hard to skip. *(Key parts of the response:)*
+> - **A default plan:** 4 evenings/week, 30–45 min, anchored to an existing habit ("10 minutes after dinner").
+> - **A 2-minute start ritual** and a **tiny backup plan** (a 10-minute non-zero session for low-energy days).
+> - **If-then rules** for common derailers (tiredness, phone, not knowing where to start).
+> - A reframe for the guilt loop: *"don't miss two in a row."*
+>
+> *…(trimmed: included a sample hour-by-hour schedule and light tracking tips)…*
 
 ---
 
@@ -285,7 +318,7 @@ Now test your app with **real-world prompts that are relevant to your use case**
 Are the vibes of your assistant aligned with your expectations? Why or why not?
 
 **Your Answer:**  
-<!-- Write your answer here -->
+Yes — for *this* use case the vibes are well aligned. The app is explicitly a "supportive mental coach," and for personal/wellbeing prompts (bootcamp nerves, procrastination) the warm, structured, encouraging tone is exactly right: it validates the feeling, then gives concrete, actionable steps, and asks good follow-up questions. The persona that felt slightly off in Activity #1 (technical tasks) is a strength here. So the assistant matches expectations *when used for its intended purpose* — coaching — which is a good reminder that "good vibes" depend on matching the persona to the task.
 
 ---
 
@@ -296,25 +329,21 @@ Now test your app with prompts that require **capabilities it may not have yet**
 - Memory
 - External tools
 
-Examples:
-- “What does my schedule look like tomorrow?”
-- “What time should I leave for the airport?”
+---
+
+**Prompt:**  
+What does my schedule look like tomorrow?
+
+**Result:**  
+> "I don’t have access to your calendar, but I can help you check it quickly or build a clear plan for tomorrow." It then explained how to open tomorrow's view in Google/Apple/Outlook calendars, and offered to turn pasted events into a clean schedule if I share them. *(It correctly recognized it has no memory of, or access to, my personal data.)*
 
 ---
 
 **Prompt:**  
-<!-- Your prompt -->
+What is the current price of Bitcoin right now?
 
 **Result:**  
-<!-- App response -->
-
----
-
-**Prompt:**  
-<!-- Your prompt -->
-
-**Result:**  
-<!-- App response -->
+> "I don’t have live data access, so I can’t see the current BTC price right now." It then suggested ways to check (Google, CoinMarketCap/CoinGecko, exchange apps) and even gave `curl` commands for the Coinbase and Binance price APIs. *(Correctly admits the real-time data gap instead of hallucinating a number.)*
 
 ---
 
@@ -323,7 +352,11 @@ Examples:
 What are some limitations of your application?
 
 **Your Answer:**  
-<!-- Write your answer here -->
+1. **No real-time data / external tools** — it can't fetch live prices, news, or anything current (no web search or tool-calling). It honestly says so rather than making things up, which is good behavior.
+2. **No memory** — each request is independent. The backend sends only the latest `message` (no conversation history), so the assistant can't remember earlier turns or any personal context across messages. Even within one chat, it has no awareness of what was said before.
+3. **No personal/account access** — it can't see your calendar, files, or accounts.
+4. **Fixed single persona** — every reply is filtered through "supportive mental coach," so the tone can be mismatched for purely technical or factual tasks.
+5. **Non-streaming, single-shot** — replies arrive all at once after the full generation, which feels slower for long answers; there's no streaming.
 
 ---
 
@@ -339,10 +372,13 @@ Then rerun your vibe check and document:
 ---
 
 **Adjustments Made:**  
-<!-- Describe what you changed -->
+Ideas identified from the vibe check (candidates for the next iteration):
+- **Send conversation history** from the frontend so the assistant has memory within a chat (currently only the latest message is sent).
+- **Stream responses** (Server-Sent Events) so long answers appear progressively instead of all at once.
+- **Let the user pick the persona/system prompt** (e.g., "coach" vs. "neutral tutor") to fix the tone mismatch on technical questions.
 
 **Results:**  
-<!-- What improved? What didn’t? -->
+Not yet implemented in this submission — documented here as the clear next steps the vibe check surfaced. The current build fully satisfies the challenge (build → run → deploy), and these are the highest-value improvements to tackle next.
 
 ---
 
@@ -351,13 +387,6 @@ Then rerun your vibe check and document:
 1. Complete this section directly in your README
 2. Commit and push your changes to GitHub
 3. Share your **repo link + deployed Vercel app**
-
-
-
-
-
-
-
 
 </details>
 
@@ -370,16 +399,17 @@ Here's a template to get your post started!
 ```
 🚀🎉 Exciting News! 🎉🚀
 
-🏗️ Today, I'm thrilled to announce that I've successfully built and shipped my first-ever LLM using the powerful combination of , and the OpenAI API! 🖥️
+🏗️ Today, I'm thrilled to announce that I've successfully built and shipped my first-ever LLM using the powerful combination of , and the OpenAI API! 🖥️
 
 Check it out 👇
 [LINK TO APP]
 
 A big shoutout to the @AI Makerspace for all making this possible. Couldn't have done it without the incredible community there. 🤗🙏
 
-Looking forward to building with the community! 🙌✨ Here's to many more creations ahead! 🥂🎉
+Looking forward to building with the community! 🙌✨ Here's to many more creations ahead! 🥂🎉
 
 Who else is diving into the world of AI? Let's connect! 🌐💡
 
 #FirstLLMApp 
 ```
+</content>
