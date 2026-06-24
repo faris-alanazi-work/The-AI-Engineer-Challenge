@@ -17,8 +17,8 @@ export function BotAvatar({ size = 40 }: { size?: number }) {
     >
       <defs>
         <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#5eead4" />
-          <stop offset="100%" stopColor="#0f766e" />
+          <stop offset="0%" stopColor="#52b788" />
+          <stop offset="100%" stopColor="#2d6a4f" />
         </linearGradient>
       </defs>
       <circle cx="32" cy="32" r="31" fill="url(#botGrad)" />
@@ -31,15 +31,15 @@ export function BotAvatar({ size = 40 }: { size?: number }) {
       {/* face plate */}
       <rect x="17" y="22" width="30" height="23" rx="11" fill="#ffffff" />
       {/* eyes */}
-      <circle cx="27" cy="33" r="3.1" fill="#0f766e" />
-      <circle cx="37" cy="33" r="3.1" fill="#0f766e" />
+      <circle cx="27" cy="33" r="3.1" fill="#1b4332" />
+      <circle cx="37" cy="33" r="3.1" fill="#1b4332" />
       {/* cheeks */}
-      <circle cx="22.5" cy="37" r="2" fill="#5eead4" opacity="0.6" />
-      <circle cx="41.5" cy="37" r="2" fill="#5eead4" opacity="0.6" />
+      <circle cx="22.5" cy="37" r="2" fill="#95d5b2" opacity="0.6" />
+      <circle cx="41.5" cy="37" r="2" fill="#95d5b2" opacity="0.6" />
       {/* smile */}
       <path
         d="M26 38 Q32 43 38 38"
-        stroke="#0f766e"
+        stroke="#1b4332"
         strokeWidth="2.2"
         fill="none"
         strokeLinecap="round"
@@ -60,8 +60,8 @@ export function UserAvatar({ size = 40 }: { size?: number }) {
     >
       <defs>
         <linearGradient id="userGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#22d3ee" />
-          <stop offset="100%" stopColor="#0e7490" />
+          <stop offset="0%" stopColor="#5fc6b0" />
+          <stop offset="100%" stopColor="#2c8c7a" />
         </linearGradient>
       </defs>
       <circle cx="32" cy="32" r="31" fill="url(#userGrad)" />
