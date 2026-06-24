@@ -42,7 +42,6 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showEmail, setShowEmail] = useState(false);
 
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -236,29 +235,27 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="footer-bar">
-        <HowItWorks />
-        <a
-          className="footer-link"
-          href="https://github.com/faris-alanazi-work/The-AI-Engineer-Challenge"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <GithubIcon size={16} /> GitHub
-        </a>
-        <button
-          className="footer-link"
-          onClick={() => setShowEmail((v) => !v)}
-          title="Click to show contact email"
-        >
-          Built by&nbsp;<strong>Faris Alanazi</strong>
-        </button>
-        {showEmail && (
-          <a className="built-email" href="mailto:f.alanazi@accenture.com">
-            ✉️ f.alanazi@accenture.com
+      <footer className="site-footer">
+        <div className="footer-bar">
+          <HowItWorks />
+          <a
+            className="footer-link"
+            href="https://github.com/faris-alanazi-work/The-AI-Engineer-Challenge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GithubIcon size={16} /> GitHub
           </a>
-        )}
-      </div>
+        </div>
+        <p className="footer-credits">
+          Built for the AI Engineer Challenge · FastAPI + Next.js + OpenAI
+          <br />
+          Built by{" "}
+          <a className="credit-name" href="mailto:f.alanazi@accenture.com">
+            Faris Alanazi
+          </a>
+        </p>
+      </footer>
     </main>
   );
 }
