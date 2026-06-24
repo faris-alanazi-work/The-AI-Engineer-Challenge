@@ -60,8 +60,8 @@ export function UserAvatar({ size = 40 }: { size?: number }) {
     >
       <defs>
         <linearGradient id="userGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#a5b4fc" />
-          <stop offset="100%" stopColor="#6366f1" />
+          <stop offset="0%" stopColor="#22d3ee" />
+          <stop offset="100%" stopColor="#0e7490" />
         </linearGradient>
       </defs>
       <circle cx="32" cy="32" r="31" fill="url(#userGrad)" />
@@ -182,11 +182,6 @@ export function HowItWorks() {
                   )}
                 </div>
               ))}
-            </div>
-
-            <div className="flow-note">
-              🔒 Your OpenAI API key lives <strong>only</strong> on the backend —
-              it never touches the browser.
             </div>
           </div>
         </div>

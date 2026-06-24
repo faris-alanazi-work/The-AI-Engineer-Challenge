@@ -18,7 +18,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hey there, I'm Sage 🌿 — your (occasionally funny) mindful coach. Rough day, big goal, tangled thoughts, or just need a pep talk? Pull up a chair. What's on your mind?",
+    "Hey there, I'm Sage 🌿 — your mindful coach. Rough day, big goal, tangled thoughts, or just need a pep talk? Pull up a chair. What's on your mind?",
 };
 
 export default function Home() {

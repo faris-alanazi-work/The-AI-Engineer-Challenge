@@ -6,7 +6,6 @@ html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
 }
 
 body {
@@ -22,24 +21,26 @@ body {
  * ========================================================================= */
 .page {
   position: relative;
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  gap: 16px;
+  padding: 18px;
+  gap: 12px;
   background: linear-gradient(160deg, #06251f 0%, #0b3b34 55%, #072b3a 100%);
-  overflow: hidden;
 }
 
+/* Pinned to the viewport so the decorative blobs never push the layout or
+   clip the chat card — the page itself scrolls freely on top of it. */
 .aurora {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
   filter: blur(70px);
   opacity: 0.85;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .blob {
@@ -94,7 +95,7 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 740px;
-  height: min(82vh, 780px);
+  height: min(78vh, 720px);
   display: flex;
   flex-direction: column;
   background: rgba(255, 255, 255, 0.72);
