@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BotAvatar, UserAvatar, SendIcon, HowItWorks } from "./components";
 
 type Role = "user" | "assistant";
 
@@ -17,7 +18,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hi, I'm your Mindful Coach. 🌱 Whatever's on your mind — stress, motivation, habits, or just a rough day — I'm here to listen. What would you like to talk about?",
+    "Hey there, I'm Sage 🌿 — your (occasionally funny) mindful coach. Rough day, big goal, tangled thoughts, or just need a pep talk? Pull up a chair. What's on your mind?",
 };
 
 export default function Home() {
@@ -50,9 +51,7 @@ export default function Home() {
     setInput("");
     setMessages((prev) => [...prev, { role: "user", content: text }]);
     setLoading(true);
-
-    // Reset the textarea height after sending.
-    requestAnimationFrame(autoGrow);
+    requestAnimationFrame(autoGrow); // reset textarea height after sending
 
     try {
       const res = await fetch(`${API_BASE}/api/chat`, {
@@ -73,7 +72,9 @@ export default function Home() {
       ]);
     } catch (err) {
       const msg =
-        err instanceof Error ? err.message : "Something went wrong. Please try again.";
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -90,25 +91,46 @@ export default function Home() {
 
   return (
     <main className="page">
+      {/* animated aurora background blobs */}
+      <div className="aurora" aria-hidden="true">
+        <span className="blob blob-1" />
+        <span className="blob blob-2" />
+        <span className="blob blob-3" />
+      </div>
+
       <div className="chat-card">
         <header className="chat-header">
-          <div className="avatar">🌿</div>
-          <div className="chat-title">
-            <h1>Mindful Coach</h1>
-            <p>Your supportive AI companion for stress, motivation &amp; habits</p>
+          <div className="header-avatar">
+            <BotAvatar size={46} />
+            <span className="status-dot" />
           </div>
+          <div className="chat-title">
+            <h1>Sage</h1>
+            <p>Your funny, friendly mindful coach 🌿</p>
+          </div>
+          <span className="online-pill">● Online</span>
         </header>
 
         <div className="messages">
           {messages.map((m, i) => (
             <div key={i} className={`bubble-row ${m.role}`}>
+              <div className="msg-avatar">
+                {m.role === "assistant" ? (
+                  <BotAvatar size={34} />
+                ) : (
+                  <UserAvatar size={34} />
+                )}
+              </div>
               <div className={`bubble ${m.role}`}>{m.content}</div>
             </div>
           ))}
 
           {loading && (
             <div className="bubble-row assistant">
-              <div className="bubble assistant typing" aria-label="Coach is typing">
+              <div className="msg-avatar">
+                <BotAvatar size={34} />
+              </div>
+              <div className="bubble assistant typing" aria-label="Sage is typing">
                 <span />
                 <span />
                 <span />
@@ -130,18 +152,26 @@ export default function Home() {
               autoGrow();
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Type how you're feeling…  (Enter to send · Shift+Enter for a new line)"
+            placeholder="Tell Sage what's on your mind…  (Enter to send · Shift+Enter for a new line)"
             rows={1}
           />
-          <button onClick={sendMessage} disabled={loading || !input.trim()}>
-            {loading ? "…" : "Send"}
+          <button
+            className="send-btn"
+            onClick={sendMessage}
+            disabled={loading || !input.trim()}
+            aria-label="Send message"
+          >
+            <SendIcon size={20} />
           </button>
         </div>
       </div>
 
-      <footer className="footnote">
-        Built for the AI Engineer Challenge · FastAPI + Next.js + OpenAI
-      </footer>
+      <div className="footer-bar">
+        <HowItWorks />
+        <span className="footnote">
+          Built for the AI Engineer Challenge · FastAPI + Next.js + OpenAI
+        </span>
+      </div>
     </main>
   );
 }
