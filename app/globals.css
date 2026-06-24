@@ -379,6 +379,35 @@ body {
   text-align: center;
 }
 
+.site-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-credits {
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.credit-name {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  transition: color 0.15s, border-color 0.15s;
+}
+.credit-name:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
 .how-pill {
   display: inline-flex;
   align-items: center;
