@@ -25,7 +25,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hey there, I'm Sage 🌿 — your mindful coach. Rough day, big goal, tangled thoughts, or just need a pep talk? Pull up a chair. What's on your mind?",
+    "Hi, I'm Sage 🌿 — your mindful coach. This is a calm space to talk things through. Whatever's on your mind, take your time. How are you feeling today?",
 };
 
 // Starter "intents" — clickable suggestions shown before the first message,
@@ -132,24 +132,15 @@ export default function Home() {
 
   return (
     <main className="page">
-      {/* animated aurora background blobs */}
-      <div className="aurora" aria-hidden="true">
-        <span className="blob blob-1" />
-        <span className="blob blob-2" />
-        <span className="blob blob-3" />
-      </div>
-
       <div className="chat-card">
         <header className="chat-header">
           <div className="header-avatar">
-            <BotAvatar size={46} />
-            <span className="status-dot" />
+            <BotAvatar size={48} />
           </div>
           <div className="chat-title">
             <h1>Sage</h1>
-            <p>Your funny, friendly mindful coach 🌿</p>
+            <p>Your mindful coach</p>
           </div>
-          <span className="online-pill">● Online</span>
         </header>
 
         <div className="messages">
@@ -221,7 +212,7 @@ export default function Home() {
               autoGrow();
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Tell Sage what's on your mind…  (Enter to send · Shift+Enter for a new line)"
+            placeholder="Share what's on your mind…"
             rows={1}
           />
           <button
@@ -233,6 +224,7 @@ export default function Home() {
             <SendIcon size={20} />
           </button>
         </div>
+        <p className="input-hint">Enter to send · Shift+Enter for a new line</p>
       </div>
 
       <footer className="site-footer">
