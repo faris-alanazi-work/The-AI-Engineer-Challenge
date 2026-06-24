@@ -1,0 +1,9 @@
+# Keep secrets, local envs, and heavy/rebuildable folders out of the Vercel upload.
+.env
+.env*.local
+.venv
+node_modules
+.next
+__pycache__
+*.pyc
+uv.lock
